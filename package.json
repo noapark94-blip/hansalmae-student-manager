@@ -13,7 +13,12 @@
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "validate:artifact": "bash scripts/validate-artifact.sh",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate"
+    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
+    "dev:renewal": "next dev",
+    "build:vercel": "next build",
+    "preview:renewal": "vite --config renewal/preview/vite.config.mjs",
+    "build:review": "vite build --config renewal/preview/vite.config.mjs",
+    "test:parity": "node renewal/scripts/check-parity.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

@@ -1,3 +1,4 @@
+import { validateRenewalBackend } from "../renewal/backend-policy.mjs";
 import { createBrowserClient } from "@supabase/ssr";
 
 export type UserRole = "admin" | "sub_admin" | "teacher" | "assistant" | "manager" | "student" | "guardian";
@@ -40,6 +41,7 @@ export function createSupabaseBrowserClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+  if (!validateRenewalBackend({ url, key: anonKey, approvedProject: process.env.NEXT_PUBLIC_RENEWAL_PROJECT_REF }).ok) return null;
   if (!url || !anonKey) return null;
   return createBrowserClient(url, anonKey);
 }

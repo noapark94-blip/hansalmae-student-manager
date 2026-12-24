@@ -80,17 +80,18 @@ import { CorrectionHubUnified } from "./correction-hub-unified";
 import { AppUpdateManager } from "./app-update-manager";
 import "./special-layout-bounds.css";
 import "./tuition-mobile-cards.css";
+import "./renewal-theme.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hansalmae-student-manager.vercel.app"),
-  title: "한살매 수업노트",
+  metadataBase: new URL("https://academy.example"),
+  title: "학원 운영노트",
   description: "학생·학부모·선생님을 위한 수업, 시간표, 출결 및 학습 기록 서비스",
   manifest: "/manifest.webmanifest",
-  applicationName: "한살매 수업노트",
+  applicationName: "학원 운영노트",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "한살매노트",
+    title: "학원 운영노트",
   },
   icons: {
     icon: [{ url: "/favicon-hsm-v14.png", sizes: "64x64", type: "image/png" }],
@@ -101,18 +102,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     url: "/",
-    siteName: "한살매 수업노트",
-    title: "한살매 수업노트",
+    siteName: "학원 운영노트",
+    title: "학원 운영노트",
     description: "학생·학부모·선생님을 위한 수업, 시간표, 출결 및 학습 기록 서비스",
-    images: [{ url: "/og-hansalmae-note-v8.png", width: 1200, height: 630, alt: "한살매노트" }],
+    images: [{ url: "/og-hansalmae-note-v8.png", width: 1200, height: 630, alt: "학원 운영노트" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "한살매 수업노트",
+    title: "학원 운영노트",
     description: "학생·학부모·선생님을 위한 수업, 시간표, 출결 및 학습 기록 서비스",
     images: ["/og-hansalmae-note-v8.png"],
   },
-  other: { "codex-preview": "development" },
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -121,10 +122,10 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#922d61",
+  themeColor: "#243f61",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const currentVersion = process.env.VERCEL_GIT_COMMIT_SHA ?? "development";
-  return <html lang="ko"><body><AppUpdateManager currentVersion={currentVersion} /><AppDialogHost /><EscapeModalCloser /><ClassEditorPermanentDelete /><CorrectionSubjectTabs /><CorrectionHubUnified />{children}</body></html>;
+  return <html lang="ko"><body className="renewal-app"><AppUpdateManager currentVersion={currentVersion} /><AppDialogHost /><EscapeModalCloser /><ClassEditorPermanentDelete /><CorrectionSubjectTabs /><CorrectionHubUnified />{children}</body></html>;
 }

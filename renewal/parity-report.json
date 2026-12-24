@@ -1,0 +1,14 @@
+{
+  "base": "951b73d7e9451eb8d468fb2ec4f928c24ab370d9",
+  "filesPreserved": 778,
+  "unchanged": 775,
+  "shellChanges": [
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/supabase.ts"
+  ],
+  "migrations": 316,
+  "edgeFunctionFiles": 12,
+  "appFiles": 245,
+  "views": 28
+}

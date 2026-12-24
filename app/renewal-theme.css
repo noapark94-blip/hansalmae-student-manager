@@ -1,0 +1,68 @@
+/* Additive screen-only renewal: print/PDF styles and component behavior are preserved. */
+@media screen {
+ :root { --wine:#285577;--wine-dark:#1d405f;--wine-deep:#182e49;--cream:#f4f6f9;--line:#e2e7ee;--text:#243348;--muted:#68788a; }
+ body.renewal-app { background:#f4f6f9;font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em; }
+ .renewal-app :is(button,input,select,textarea):focus-visible { outline:3px solid #77a9cb;outline-offset:3px; }
+ .renewal-app .sidebar { background:#172c45;border:0;box-shadow:none; }
+ .renewal-app .sidebar .brand { padding-bottom:20px!important;gap:10px!important; }
+ .renewal-app .sidebar .brand div:last-child { flex-direction:column!important;align-items:flex-start!important;gap:5px!important; }
+ .renewal-app .sidebar .brand strong { color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;font-size:18px!important;letter-spacing:-.03em!important; }
+ .renewal-app .sidebar .brand span:not(.renewal-brand-symbol) { color:#a5bad0!important;background:none!important;-webkit-text-fill-color:#a5bad0!important;font-size:11px!important;letter-spacing:.1em!important; }
+ .renewal-brand-symbol { display:grid;place-items:center;width:36px;height:38px;flex:0 0 36px;border-radius:11px;background:#eaf3fc;color:#24496d;font-size:23px;font-weight:800; }
+ .renewal-app .sidebar nav button { color:#c0cede;font-size:14px;min-height:42px;border-radius:8px; }
+ .renewal-app .sidebar nav button:hover { color:#fff;background:#24415f; }
+ .renewal-app .sidebar nav button.active { color:#fff;background:#315a7c;box-shadow:inset 3px 0 #a0d4ec; }
+ .renewal-app .sidebar .nav-folder-title { color:#91a6bd!important;font-size:12px!important;min-height:30px; }
+ .renewal-app .nav-folder+.nav-folder { border-color:#2d4159; }
+ .renewal-app .sidebar :is(.menu-customize-button,.sidebar-collapse-toggle) { background:transparent;border-color:#41536a;color:#b9cada; }
+ .renewal-app .sidebar-bottom { background:#172c45; }
+ .renewal-app .teacher-card { border-color:#344860;color:#fff; }
+ .renewal-app .teacher-card :is(span,.signout-button) { color:#b2c1d2; }
+ .renewal-app .avatar { color:#172c45;background:#dde9f4; }
+ .renewal-app .workspace { background:#f4f6f9; }
+ .renewal-app .topbar { background:#fff;border-bottom:1px solid #e2e7ee;box-shadow:none; }
+ .renewal-app .global-search input { background:#f4f6f9;border-color:#e2e7ee;color:#243348; }
+ .renewal-app .page-heading { margin-bottom:24px; }
+ .renewal-app .page-heading h1 { color:#1d3047;letter-spacing:-.045em;font-weight:750; }
+ .renewal-app .page-heading p { color:#6c7b8e; }
+ .renewal-app :is(.panel,.stat-card,.tuition-stat,.lifecycle-dashboard) { border-color:#e2e7ee;box-shadow:0 2px 8px #19364b04;border-radius:16px;background:#fff; }
+ .renewal-app :is(.primary-button,.auth-submit) { background:#285577;border-color:#285577;box-shadow:none; }
+ .renewal-app .secondary-button { color:#365777;border-color:#d7e0e9;background:#fff; }
+ .renewal-app :is(.student-table,.tuition-table) th { background:#f5f7fa;color:#69798b; }
+ .renewal-app :is(.student-table,.tuition-table) td { border-color:#e8edf3; }
+ .renewal-app :is(.student-table,.tuition-table) tbody tr:hover { background:#f4f8fc; }
+ .renewal-app .auth-shell { background:radial-gradient(ellipse at 20% 20%,#e1ecf6,transparent 55%),#f4f7fb; }
+ .renewal-app .auth-card { border-color:#dce5ed;box-shadow:0 25px 80px #172c4510; }
+ .renewal-app .staff-app-topbar { background:#fff;border-color:#dce5ed; }
+ .renewal-app :is(.staff-app-brand,.family-app-brand) b { color:#243f61!important;-webkit-text-fill-color:#243f61!important; }
+ .renewal-app .staff-bottom-nav button.active { color:#285577; }
+ .renewal-review-bar { min-height:46px;padding:10px 24px;background:#e8eff6;border-bottom:1px solid #d2dfe9;color:#294966;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px; }
+ .renewal-review-bar strong { margin-right:12px;font-size:14px; }
+ .renewal-review-bar a { color:inherit;text-decoration:underline;text-underline-offset:3px; }
+ .renewal-review-bar button { background:#fff;border:1px solid #cbd9e5;border-radius:7px;padding:5px 10px;color:#294966; }
+ .renewal-review-bar + #renewal-root .sidebar { top:46px; }
+ .renewal-review-bar + #renewal-root .app-shell { min-height:calc(100vh - 46px); }
+ @media(min-width:761px) {
+  .renewal-app { --desktop-sidebar:258px; }
+  .renewal-app .content { padding:28px 32px; }
+  .renewal-app :is(.panel-header h2,.lifecycle-dashboard h2) { font-size:18px; }
+  .renewal-app .page-heading h1 { font-size:28px; }
+  .renewal-app :is(.student-table,.tuition-table) { font-size:14px; }
+  .renewal-app :is(.student-table,.tuition-table) th { font-size:13px; }
+ }
+ @media(max-width:760px) {
+  .renewal-review-bar { padding:8px 14px;align-items:flex-start;min-height:58px; }
+  .renewal-review-bar span { display:block;font-size:12px;margin-top:3px; }
+  .renewal-review-bar + #renewal-root .sidebar { top:0; }
+  .renewal-app .page-heading h1 { font-size:23px; }
+ }
+}
+@media print { .renewal-review-bar { display:none!important; } }
+
+@media screen {
+ .renewal-app .sidebar .brand .renewal-brand-symbol { display:grid!important;place-items:center!important;background:#eaf3fc!important;color:#24496d!important;-webkit-text-fill-color:#24496d!important;font-size:23px!important;margin:0!important; }
+ .renewal-app .page-heading h1 { color:#1d3047!important;background:none!important;-webkit-text-fill-color:#1d3047!important; }
+ .renewal-app :is(.eyebrow,.panel-header h2) { color:#3e5c77!important; }
+ .renewal-app [aria-label="미완료 수업 기록"] { border-color:#dce5ee!important;background:#fff!important; }
+ .renewal-app [aria-label="미완료 수업 기록"] strong { color:#294b6b!important; }
+}

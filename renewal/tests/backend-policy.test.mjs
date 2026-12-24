@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateRenewalBackend as check} from '../backend-policy.mjs';
+test('existing operating projects are blocked even when explicitly selected',()=>{for(const project of ['dngxryzhlbeiqpbdzndm','qlcgoqcuaenveargxcsa'])assert.equal(check({url:`https://${project}.supabase.co`,key:'x',approvedProject:project}).ok,false);});
+test('only the explicit dedicated backend can be used',()=>{assert.equal(check({url:'https://commercial-demo.supabase.co',key:'x',approvedProject:'commercial-demo'}).ok,true);for(const url of ['https://wrong.supabase.co','http://commercial-demo.supabase.co','https://commercial-demo.supabase.co.evil.test','https://user:pass@commercial-demo.supabase.co','https://commercial-demo.supabase.co/path'])assert.equal(check({url,key:'x',approvedProject:'commercial-demo'}).ok,false);assert.equal(check({}).ok,false);});

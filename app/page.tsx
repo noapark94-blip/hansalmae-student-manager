@@ -749,10 +749,10 @@ export default function Home() {
       {!familyAccount && (
         <aside className={`sidebar ${mobileNav ? "is-open" : ""}`}>
           <button className="brand" type="button" onClick={() => selectView("dashboard")} aria-label="홈으로 이동">
-            <img className="brand-mark" src="/hansalmae-logo.png" alt="한살매 로고" />
+            <span className="renewal-brand-symbol" aria-hidden="true">N</span>
             <div>
-              <strong>한살매</strong>
-              <span>수업노트</span>
+              <strong>학원 운영노트</strong>
+              <span>WORKSPACE</span>
             </div>
           </button>
           <button type="button" className="sidebar-collapse-toggle" onClick={toggleSidebar} aria-label={sidebarCollapsed ? "메뉴 펼치기" : "메뉴 접기"} title={sidebarCollapsed ? "메뉴 펼치기" : "메뉴 접기"}><span>{sidebarCollapsed ? "›" : "‹"}</span><b>{sidebarCollapsed ? "" : "메뉴 접기"}</b></button>
@@ -779,7 +779,7 @@ export default function Home() {
           <header className="family-app-topbar">
             <button type="button" className="family-app-brand" onClick={() => selectView("dashboard")} aria-label="한살매 홈으로 이동">
               <b>한살매</b>
-              <span>수업노트</span>
+              <span>WORKSPACE</span>
             </button>
             <div>
               {profile.role === "guardian" && <AppInstallPrompt placement="topbar" />}
@@ -790,7 +790,7 @@ export default function Home() {
           <>
             <header className="staff-app-topbar">
               <button type="button" className="staff-app-brand" onClick={() => selectView("dashboard")} aria-label="한살매 수업노트 홈으로 이동">
-                <b>한살매 수업노트</b>
+                <b>학원 운영노트</b>
               </button>
               <div>
                 <NotificationCenter key={user.id} supabase={supabase} role={profile.role} onOpenStaffLesson={openStaffLessonTarget} />
@@ -2574,8 +2574,8 @@ function AuthBrand({ compact = false }: { compact?: boolean }) {
     <div className={`auth-brand-lockup${compact ? " compact" : ""}`}>
       <img src="/hansalmae-logo.png" alt="한살매 로고" />
       <p>
-        <strong>한살매</strong>
-        <span>수업노트</span>
+        <strong>학원 운영노트</strong>
+        <span>WORKSPACE</span>
       </p>
     </div>
   );
@@ -2857,7 +2857,7 @@ function LoadingScreen() {
       <section className="auth-loading-content">
         <div className="auth-loading-brand">
           <img src="/app-icon-192-v13.png" alt="" />
-          <p><strong>한살매</strong><span>수업노트</span></p>
+          <p><strong>학원 운영노트</strong><span>WORKSPACE</span></p>
         </div>
         <p className="auth-loading-copy">오늘의 배움을 불러오고 있어요</p>
         <span className="auth-loading-progress" aria-hidden="true"><i /></span>

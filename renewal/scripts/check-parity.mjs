@@ -1,0 +1,15 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const base='951b73d7e9451eb8d468fb2ec4f928c24ab370d9';
+const tracked=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');
+const paths=tracked.filter(p=>/^(app|public|supabase|tests)\//.test(p));
+const allowed=new Set(['app/page.tsx','app/layout.tsx','app/supabase.ts']);
+const missing=paths.filter(p=>!existsSync(p));assert.deepEqual(missing,[],'Original feature files must not be removed');
+const changed=paths.filter(p=>!readFileSync(p).equals(execFileSync('git',['show',`${base}:${p}`],{maxBuffer:50*1024*1024})));
+assert.deepEqual(changed.filter(p=>!allowed.has(p)),[],'Only shell, metadata and backend guard may differ in this phase');
+const original=execFileSync('git',['show',`${base}:app/page.tsx`],{encoding:'utf8'}), current=readFileSync('app/page.tsx','utf8');
+for(const expression of [/export type View = [^;]+;/,/const nav:[\s\S]+?\n\];/,/const roleViews:[\s\S]+?\n};/])assert.equal(current.match(expression)?.[0],original.match(expression)?.[0],'Navigation/roles preserved');
+const rpcs=s=>[...s.matchAll(/\.rpc\(\s*["']([^"']+)/g)].map(m=>m[1]).sort();
+for(const file of paths.filter(p=>p.startsWith('app/')&&/\.[jt]sx?$/.test(p))) assert.deepEqual(rpcs(readFileSync(file,'utf8')),rpcs(execFileSync('git',['show',`${base}:${file}`],{encoding:'utf8'})),`RPC calls retained: ${file}`);
+console.log(JSON.stringify({base,filesPreserved:paths.length,unchanged:paths.length-changed.length,shellChanges:changed,migrations:paths.filter(p=>p.startsWith('supabase/migrations/')).length,edgeFunctionFiles:paths.filter(p=>p.startsWith('supabase/functions/')).length,appFiles:paths.filter(p=>p.startsWith('app/')).length,views:original.match(/export type View = ([^;]+);/)[1].split('|').length},null,2));
